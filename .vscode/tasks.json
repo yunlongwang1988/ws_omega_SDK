@@ -1,0 +1,33 @@
+{
+      "version": "2.0.0",
+      "inputs": [
+            {
+                  "id": "exampleName",
+                  "type": "promptString",
+                  "description": "Enter example name (e.g., gravity, robot, hold):",
+                  "default": "gravity"
+            }
+      ],
+      "tasks": [
+            {
+                  "label": "build-fd-example",
+                  "type": "shell",
+                  "command": "make",
+                  "args": [
+                        "-C",
+                        "sdk-3.17.6/examples/CLI/${input:exampleName}"
+                  ],
+                  "group": {
+                        "kind": "build",
+                        "isDefault": true
+                  },
+                  "presentation": {
+                        "echo": true,
+                        "reveal": "always",
+                        "focus": false,
+                        "panel": "shared"
+                  },
+                  "problemMatcher": "$gcc"
+            }
+      ]
+}

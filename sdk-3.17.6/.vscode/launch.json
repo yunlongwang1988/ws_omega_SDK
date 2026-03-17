@@ -1,0 +1,29 @@
+{
+      "version": "0.2.0",
+      "configurations": [
+            {
+                  "name": "run-example",
+                  "type": "cppdbg",
+                  "request": "launch",
+                  "program": "${workspaceFolder}/sdk-3.17.6/bin/${input:exampleName}",
+                  "cwd": "${workspaceFolder}/sdk-3.17.6/examples/CLI/${input:exampleName}",
+                  "preLaunchTask": "build-example", // 可选：自动先构建
+                  "MIMode": "gdb",
+                  "setupCommands": [
+                        {
+                              "description": "Enable pretty-printing for gdb",
+                              "text": "-enable-pretty-printing",
+                              "ignoreFailures": true
+                        }
+                  ]
+            }
+      ],
+      "inputs": [
+            {
+                  "id": "exampleName",
+                  "type": "promptString",
+                  "description": "Enter example name (e.g., gravity, robot, hold):",
+                  "default": "gravity"
+            }
+      ]
+}
